@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 
+import utils.session
 import importlib
 import sys
 from pathlib import Path
