@@ -1,6 +1,5 @@
 __pycache__
 *.swp
-.vscode
 .history
 .coverage
 .coverage.*
@@ -18,5 +17,6 @@ env/
 .hypothesis/
 
 # Personnal
-.env
 c_pytest.py
+config.bat
+node_modules

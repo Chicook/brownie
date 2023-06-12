@@ -85,14 +85,6 @@ def is_cacheable_bytecode(web3: Web3, bytecode: HexBytes) -> bool:
 
 def _new_filter(w3: Web3) -> Any:
     # returns a filter if the client is connected and supports filtering
-    try:
-        block_filter = w3.eth.filter("latest")
-        block_filter.get_new_entries()
-        return block_filter
-    except (AttributeError, ValueError):
-        return None
-
-
 class RequestCachingMiddleware(BrownieMiddlewareABC):
 
     """
@@ -122,10 +114,6 @@ class RequestCachingMiddleware(BrownieMiddlewareABC):
     def get_layer(cls, w3: Web3, network_type: str) -> Optional[int]:
         if network_type != "live":
             # do not cache on development chains
-            return None
-        try:
-            latest = w3.eth.get_block("latest")
-        except Exception:
             return None
         if latest.timestamp - w3.eth.get_block(latest.number - 50).timestamp < 250:
             # do not cache on chains with an average block time of less than 5 seconds
